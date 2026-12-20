@@ -34,9 +34,13 @@ has_inet() {
 
 mkdir -p /home/$name/.config
 mkdir -p /home/$name/.config/nemo
-#mkdir -p /home/$name/.local/share/cinnamon/extensions
+mkdir -p /home/$name/.local/share/cinnamon/extensions
 
-#cp -r /cinnamon-configs/cinnamon-stuff/extensions/* /home/$name/.local/share/cinnamon/extensions
+# Without this, dconf's enabled-extensions default (which does carry over
+# to the installed system - see the `dconf update` safety net below) still
+# names extensions whose code was never copied into the new user's home,
+# so Cinnamon silently skips loading them at session start. See issue #1.
+cp -r /cinnamon-configs/cinnamon-stuff/extensions/* /home/$name/.local/share/cinnamon/extensions/
 
 #cp -r /cinnamon-configs/cinnamon-stuff/nemo/* /home/$name/.config/nemo
 
@@ -55,6 +59,7 @@ cp -r /cinnamon-configs/dd.desktop /home/$name/.config/autostart
 dconf update
 
 chown -R $name:$name /home/$name/.config
+chown -R $name:$name /home/$name/.local
 chown -R $name:$name /middle.png
 #mv /middle.png /home/$USER
 
