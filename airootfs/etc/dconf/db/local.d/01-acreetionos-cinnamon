@@ -1,8 +1,8 @@
 # AcreetionOS branded Cinnamon defaults, baked in as dconf system defaults so
 # they're correct the moment Cinnamon's panel first reads them at session
-# start. Deliberately does NOT include [desktop/background] /
-# [desktop/background/slideshow] — those are still applied live by dd.sh,
-# which needs to run post-session-start on the live ISO.
+# start. Includes [org/cinnamon/desktop/background] so installed sessions
+# also start with the branded wallpaper; dd.sh still loads /cinnamon.dconf
+# live on the ISO.
 #
 # See: https://github.com/cobra3282000/acreetionos-xlibre/issues/1
 # A live `dconf load /org/cinnamon/` of this whole tree (the old approach)
@@ -34,6 +34,14 @@ window-effect-speed=1
 
 [org/cinnamon/cinnamon-session]
 quit-time-delay=60
+
+[org/cinnamon/desktop/background]
+picture-uri='file:///usr/share/backgrounds/acreetion.png'
+picture-options='zoom'
+
+[org/cinnamon/desktop/background/slideshow]
+delay=15
+image-source='directory:///usr/share/backgrounds'
 
 [org/cinnamon/desktop/interface]
 cursor-size=39
