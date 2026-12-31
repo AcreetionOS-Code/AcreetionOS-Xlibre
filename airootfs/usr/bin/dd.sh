@@ -1,3 +1,4 @@
+#!/bin/bash
 # Scoped to desktop/background only: everything else in org/cinnamon is
 # baked in as a dconf system default (see /etc/dconf/db/local.d) so it's
 # already correct when the panel first starts, instead of being live-reloaded
